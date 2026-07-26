@@ -10,6 +10,23 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+//Route::get('about-us', function () {
+   // $name = "James Afumba Maitre";
+   // $email = "jamesalimasi@gmail.com";
+    //First Method 
+    // return view('aboutus')->with('name', $name)->with('email', $email);
+    //second way
+    //return view('aboutus',compact('name', 'email') );
+    //Third
+   // return view('aboutus', ['name'=>$name, 'email'=>$email]);
+//});
+
+Route::view('about-us', 'aboutus');
+//Route::view('contact-us', 'contactus');
+Route::view('contact-us/{name}/{id}', 'contactus');
+
+Route::view('contact-us', 'contactus')->name('contact-us');
+
 Route::get('about', function () {
     return 'about page';
 });
