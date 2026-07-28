@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StudentsController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -47,5 +48,5 @@ Route::get('student/{id}/{reg}', function ($id, $reg) {
 Route::fallback(function () {
     return "page not found. You must look for an existing page please";
 });
-    
-    
+
+Route::get('students', [StudentsController::class, 'index']);
